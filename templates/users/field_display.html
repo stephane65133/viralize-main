@@ -1,0 +1,15 @@
+<dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+    hx-get="{% url 'users:edit_field' field_name %}"
+    hx-target="closest .field-container"
+    hx-swap="innerHTML">
+
+    {% if field_name == 'platform' %}
+        {{ user.get_platform_display|default:"Non renseigné" }}
+    {% elif field_name == 'socials_username' and user.platform %}
+        {{ display_value|default:"Non renseigné" }}
+    {% else %}
+        {{ display_value|default:"Non renseigné" }}
+    {% endif %}
+
+    <span class="ml-2 text-gray-400 text-xs">✏️ Cliquer pour modifier</span>
+</dd>

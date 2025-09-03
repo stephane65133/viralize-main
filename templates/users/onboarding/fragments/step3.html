@@ -1,0 +1,70 @@
+{% load static %}
+<section
+    id="onboarding-container"
+    hx-target="this"
+    hx-swap="outerHTML"
+    class="space-y-8"
+>
+    <form
+    id="step3"
+    hx-post="{% url 'users:onboarding_step3' %}"
+    hx-target="#onboarding-container"
+    hx-swap="outerHTML"
+    method="POST"
+    class="space-y-6"
+>
+    {% csrf_token %}
+        <h1 class="text-xl font-semibold text-gray-900 mb-4">Quelle plateforme tu utilises ?</h1>
+        <p class="text-gray-700 mb-6">(Tu peux en sélectionner plusieurs)</p>
+        <div class="grid grid-cols-3 gap-4">
+            <label class="cursor-pointer flex items-center space-x-3 rounded-md border border-gray-300 p-3 hover:border-blue-600 focus-within:ring-2 focus-within:ring-blue-500">
+                <input
+                    type="checkbox"
+                    name="platforms"
+                    value="tiktok"
+                    class="peer sr-only"
+                    aria-label="TikTok"
+                />
+                <div class="w-full text-center text-gray-800 peer-checked:bg-blue-600 peer-checked:text-white rounded-md py-2 select-none">
+                    TikTok
+                </div>
+            </label>
+            <label class="cursor-pointer flex items-center space-x-3 rounded-md border border-gray-300 p-3 hover:border-blue-600 focus-within:ring-2 focus-within:ring-blue-500">
+                <input
+                    type="checkbox"
+                    name="platforms"
+                    value="instagram_reels"
+                    class="peer sr-only"
+                    aria-label="Instagram Reels"
+                />
+                <div class="w-full text-center text-gray-800 peer-checked:bg-blue-600 peer-checked:text-white rounded-md py-2 select-none">
+                    Insta Reels
+                </div>
+            </label>
+            <label class="cursor-pointer flex items-center space-x-3 rounded-md border border-gray-300 p-3 hover:border-blue-600 focus-within:ring-2 focus-within:ring-blue-500">
+                <input
+                    type="checkbox"
+                    name="platforms"
+                    value="youtube_shorts"
+                    class="peer sr-only"
+                    aria-label="YouTube Shorts"
+                />
+                <div class="w-full text-center text-gray-800 peer-checked:bg-blue-600 peer-checked:text-white rounded-md py-2 select-none">
+                    YouTube Shorts
+                </div>
+            </label>
+        </div>
+    </div>
+    <div class="fixed left-0 w-full px-4 py-3 shadow-lg z-50 bottom-20">
+        <div class="flex flex-col items-end">
+            <img src="{% static 'images/lisa_left_head.webp' %}" alt="Lisa" class="h-30 self-end" />
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold"
+            >
+            Suivant
+        </button>
+        </div>
+    </div>
+</form>
+</section>

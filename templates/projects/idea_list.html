@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    {% if not onboarding %}
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-8" role="alert">
+            <p>Pour commencer à générer du contenu, complétez votre <a href="{% url 'users:onboarding' %}" class="underline">profil créateur</a>.</p>
+        </div>
+    {% else %}
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold">Mes idées</h1>
+            <button hx-post="{% url 'projects:idea_create' %}"
+                    hx-target="body"
+                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Nouvelle idée
+            </button>
+        </div>
+
+        <div id="ideas-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for idea in ideas %}
+                {% include "projects/_idea_card.html" with idea=idea %}
+            {% empty %}
+                <p class="text-gray-500 col-span-3 text-center py-8">
+                    Vous n'avez pas encore d'idée. Cliquez sur "Nouvelle idée" pour commencer !
+                </p>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <div class="mt-8 flex justify-center">
+                <nav class="inline-flex">
+                    {% if page_obj.has_previous %}
+                        <a hx-get="?page={{ page_obj.previous_page_number }}"
+                           hx-target="#ideas-list"
+                           class="px-3 py-2 bg-white border border-gray-300 text-gray-500 hover:bg-gray-50">
+                            Précédent
+                        </a>
+                    {% endif %}
+
+                    <span class="px-3 py-2 border border-gray-300 bg-blue-50 text-blue-600">
+                        Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a hx-get="?page={{ page_obj.next_page_number }}"
+                           hx-target="#ideas-list"
+                           class="px-3 py-2 bg-white border border-gray-300 text-gray-500 hover:bg-gray-50">
+                            Suivant
+                        </a>
+                    {% endif %}
+                </nav>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

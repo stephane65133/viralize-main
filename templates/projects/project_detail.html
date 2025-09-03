@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Détail du projet{% endblock %}
+
+{% block content %}
+
+  <div
+    id="idea-container"
+    hx-get="{% url 'projects:detail' project.pk %}?idea=0"
+    hx-trigger="load"
+    hx-target="#idea-container"
+    hx-swap="innerHTML"
+    class="mt-6"
+  >
+    <!-- Contenu de l'idée chargé ici via HTMX -->
+    Chargement de l'idée...
+  </div>
+
+{% endblock %}

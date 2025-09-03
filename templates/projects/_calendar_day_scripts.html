@@ -1,0 +1,21 @@
+<div class="mb-6">
+    <h2 class="text-xl font-bold mb-2">Scripts du {{ date|date:'l d F Y' }}</h2>
+    {% if scripts %}
+        <ul class="space-y-4">
+            {% for script in scripts %}
+                <li class="bg-white rounded-lg shadow p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold">{{ script.get_tone_display }}</span>
+                        <span class="text-sm text-gray-500">{{ script.get_duration_display }} • {{ script.format }}</span>
+                    </div>
+                    <div class="text-gray-700 mb-2">{{ script.content|truncatechars:120 }}</div>
+                    <a href="{% url 'projects:idea_detail' script.idea.pk %}" class="text-blue-600 hover:text-blue-800 text-sm">Voir l'idée source →</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="text-center text-pink-600 font-semibold py-8">
+            Aucun script assigné à ce jour.
+        </div>
+    {% endif %}
+</div>

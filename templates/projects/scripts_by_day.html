@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+
+    <div class="flex justify-between items-center mb-2">
+        <a href="{% url 'projects:calendar' %}" class="btn btn-secondary bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            &larr; Retour au calendrier
+        </a>
+        <h2 class="bg-pink-600 text-white font-bold py-2 px-4 rounded cursor-not-allowed">{{ date|date:'d/m' }}</h2>
+    </div>
+
+
+    {% if scripts %}
+        <ul class="list-group mt-3">
+            {% for script in scripts %}
+                <li class="list-group-item">
+                    <h5>{{ script.title }}</h5>
+                    <div class="w-full max-w-md bg-white text-black rounded-lg shadow-md p-6 space-y-6 mx-auto mt-6">{{ script.content|linebreaks }}</div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-info mt-3">Aucun script pour ce jour.</div>
+    {% endif %}
+</div>
+{% endblock %}

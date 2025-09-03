@@ -1,0 +1,24 @@
+<div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <div class="p-6">
+        <div class="flex justify-between items-start">
+            <h3 class="text-xl font-semibold mb-2">
+                {{ idea.title|default:"Sans titre" }}
+            </h3>
+            <span class="text-sm text-gray-500">
+                {{ idea.created_at|date:"j F Y H:i" }}
+            </span>
+        </div>
+        
+        <p class="text-gray-600 mb-4">{{ idea.text|truncatechars:150 }}</p>
+        
+        <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-500">
+                {{ idea.scripts.count }} script{{ idea.scripts.count|pluralize }}
+            </span>
+            <a href="{% url 'projects:idea_detail' idea.pk %}" 
+               class="text-blue-600 hover:text-blue-800 font-medium">
+                Voir les détails →
+            </a>
+        </div>
+    </div>
+</div>

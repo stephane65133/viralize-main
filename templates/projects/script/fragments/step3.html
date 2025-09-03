@@ -1,0 +1,126 @@
+{% load static %}
+<section
+    id="script-container"
+    hx-target="this"
+    hx-swap="outerHTML"
+    class="space-y-8"
+>
+<div class="my-8 p-4 text-center rounded-lg text-xl font-semibold bg-gray-200 text-black">
+  Quelle durée vises-tu ?
+</div>
+
+<form
+  id="step3"
+  method="post"
+  hx-post="{% url 'projects:script_step3' idea.pk %}"
+  hx-target="#script-container"
+  hx-swap="outerHTML"
+  class="space-y-4"
+>
+  {% csrf_token %}
+  {% if error %}
+    <p class="text-red-600 font-bold">{{ error }}</p>
+  {% endif %}
+
+  <div class="mt-16 flex justify-center">
+    <div class="bg-gray-200 rounded-lg p-6 shadow-lg w-full">
+      <div class="flex items-center justify-center">
+
+        <!-- Contrôle Minutes -->
+        <div class="text-center w-full">
+          <div class="text-base font-medium text-black mb-2">Minutes</div>
+          <div class="flex flex-col items-center space-y-2">
+            <button
+              type="button"
+              onclick="incrementMinutes(1)"
+              class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+            >
+              ▲
+            </button>
+
+            <input
+              type="number"
+              id="id_duration_minutes"
+              name="duration_minutes"
+              value="{{ duration_minutes|default:1 }}"
+              min="0"
+              max="59"
+              class="w-16 h-12 text-center text-2xl text-black font-bold border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+            >
+
+            <button
+              type="button"
+              onclick="incrementMinutes(-1)"
+              class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+            >
+              ▼
+            </button>
+          </div>
+        </div>
+
+        <!-- Séparateur -->
+        <div class="text-3xl font-bold text-black self-center mt-8">:</div>
+
+        <!-- Contrôle Secondes -->
+        <div class="text-center w-full">
+          <div class="text-base font-medium text-black mb-2">Secondes</div>
+          <div class="flex flex-col items-center space-y-2">
+            <button
+              type="button"
+              onclick="incrementSeconds(10)"
+              class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+            >
+              ▲
+            </button>
+
+            <input
+              type="number"
+              id="id_duration_seconds"
+              name="duration_seconds"
+              value="{{ duration_seconds|default:0 }}"
+              min="0"
+              max="50"
+              step="10"
+              class="w-16 h-12 text-center text-2xl text-black font-bold border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+            >
+
+            <button
+              type="button"
+              onclick="incrementSeconds(-10)"
+              class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+            >
+              ▼
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="fixed left-0 w-full px-4 py-3 space-y-2 shadow-lg z-50 bottom-15">
+    <button type="submit" form="step3"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold">
+        Suivant &raquo;
+    </button>
+    <a href="{% url 'projects:idea_detail' idea.pk %}"
+            class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-md text-lg font-semibold block text-center">
+        &laquo; Annuler
+    </a>
+</div>
+</section>
+
+<script>
+function incrementMinutes(delta) {
+  var input = document.getElementById('id_duration_minutes');
+  var value = parseInt(input.value) || 0;
+  value = Math.max(0, Math.min(59, value + delta));
+  input.value = value;
+}
+function incrementSeconds(delta) {
+  var input = document.getElementById('id_duration_seconds');
+  var value = parseInt(input.value) || 0;
+  value = Math.max(0, Math.min(50, value + delta));
+  input.value = value;
+}
+</script>

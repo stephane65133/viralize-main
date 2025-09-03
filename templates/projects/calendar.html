@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-4">
+    <div class="flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold">Calendrier</h1>
+        <button hx-post="{% url 'projects:idea_create' %}"
+                hx-target="body"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-2 rounded">
+            Nouvelle idée
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+        {% for day in days_info %}
+            {% if day.count > 0 %}
+                <a href="{% url 'projects:scripts_by_day' day.date|date:'Y-m-d' %}"
+                   class="rounded-lg px-2 py-2 flex flex-col items-center justify-center font-semibold text-white transition-colors duration-200 focus:outline-none bg-blue-500 hover:bg-blue-600">
+                    <span class="text-lg">{{ day.date|date:'D d/m' }}</span>
+                    <span class="mt-2 text-2xl">{{ day.count }} script{{ day.count|pluralize }}</span>
+                </a>
+            {% else %}
+                <div class="rounded-lg px-2 py-2 flex flex-col items-center justify-center font-semibold text-white bg-pink-500 opacity-70 cursor-not-allowed">
+                    <span class="text-lg">{{ day.date|date:'D d/m' }}</span>
+                    <span class="mt-2 text-base">Aucun script</span>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Liste des projets{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-bold mb-6">Mes projets</h1>
+
+  {% if page_obj.has_other_pages %}
+    <!-- Conteneur HTMX pour la pagination dynamique -->
+    <div
+      id="projects-list"
+      hx-target="#projects-list"
+      hx-swap="innerHTML"
+    >
+  {% else %}
+    <div id="projects-list">
+  {% endif %}
+
+    {% if projects %}
+      <ul class="space-y-4">
+        {% for project in projects %}
+          {% include "projects/_project_item.html" with project=project %}
+        {% endfor %}
+      </ul>
+    {% elif not onboarding %}
+      <div class="fixed bottom-11 left-30 flex flex-col items-center justify-center py-12">
+        <!-- Avatar Lisa -->
+        <div class="relative mb-4">
+          <img src="{% static 'images/lisa_point-up.png' %}" alt="Lisa" class="w-70">
+
+          <!-- Bulle de discussion -->
+          <div class="absolute -top-30 -left-15 -right-30 bg-white rounded-lg shadow-lg p-4 max-w-xs">
+            <div class="relative">
+            <p class="text-gray-800 text-sm font-medium">
+                Salut ! Moi c'est Lisa, ton assistante virtuelle. Pour démarrer, complète ton profil dans l'onglet <span class="font-semibold">« Profil »</span> juste en bas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+      <div class="fixed bottom-11 left-5 flex flex-col items-center justify-center py-12">
+        <!-- Avatar Lisa -->
+        <div class="relative mb-4">
+          <img src="{% static 'images/lisa.png' %}" alt="Lisa" class="w-70">
+
+          <!-- Bulle de discussion -->
+          <div class="absolute -top-30 left-10 -right-10 bg-white rounded-lg shadow-lg p-4">
+            <div class="relative">
+            <p class="text-gray-800 text-sm font-medium">
+            Super ! Maintenant que ton profil est prêt, crée ton premier projet en cliquant sur le bouton <span class="font-semibold">« Nouveau projet »</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+
+    {% if page_obj.has_other_pages %}
+      <nav class="mt-6 flex justify-center space-x-2">
+        {% if page_obj.has_previous %}
+          <button
+            class="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300"
+            hx-get="?page={{ page_obj.previous_page_number }}"
+          >&laquo; Précédent</button>
+        {% endif %}
+        <span class="px-3 py-1">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <button
+            class="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300"
+            hx-get="?page={{ page_obj.next_page_number }}"
+          >Suivant &raquo;</button>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+  </div>
+
+  <form
+    method="post"
+    hx-post="{% url 'projects:create' %}"
+    hx-target="#projects-list"
+    hx-swap="beforeend"
+    class="fixed bottom-16 left-4 right-4"
+  >
+    {% csrf_token %}
+    <button type="submit" class="bg-blue-400 hover:bg-blue-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg">
+      Nouveau projet
+    </button>
+  </form>
+
+
+{% endblock %}

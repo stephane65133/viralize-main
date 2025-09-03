@@ -1,0 +1,141 @@
+<div class="border-t pt-6">
+    <h3 class="text-lg font-medium text-gray-900 mb-4">Modifier le profil</h3>
+    <form
+        hx-post="{% url 'users:edit_onboarding' %}"
+        hx-target="#edit-form"
+        hx-swap="innerHTML"
+    >
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label
+                    for="{{ form.platform.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Plateforme</label
+                >
+                <input
+                    type="text"
+                    name="{{ form.platform.name }}"
+                    id="{{ form.platform.id_for_label }}"
+                    value="{{ form.platform.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+            <div>
+                <label
+                    for="{{ form.socials_username.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Nom d'utilisateur</label
+                >
+                <input
+                    type="text"
+                    name="{{ form.socials_username.name }}"
+                    id="{{ form.socials_username.id_for_label }}"
+                    value="{{ form.socials_username.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+            <div class="">
+                <label
+                    for="{{ form.domain.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Domaine</label
+                >
+                <input
+                    type="text"
+                    name="{{ form.domain.name }}"
+                    id="{{ form.domain.id_for_label }}"
+                    value="{{ form.domain.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+            <div class="">
+                <label
+                    for="{{ form.target.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Audience cible</label
+                >
+                <input
+                    type="text"
+                    name="{{ form.target.name }}"
+                    id="{{ form.target.id_for_label }}"
+                    value="{{ form.target.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+            <div class="">
+                <label
+                    for="{{ form.style.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Style</label
+                >
+                <input
+                    type="text"
+                    name="{{ form.style.name }}"
+                    id="{{ form.style.id_for_label }}"
+                    value="{{ form.style.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+            <div class="">
+                <label
+                    for="{{ form.tone.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Ton</label
+                >
+                <input
+                    type="text"
+                    name="{{ form.tone.name }}"
+                    id="{{ form.tone.id_for_label }}"
+                    value="{{ form.tone.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+            <div class="">
+                <label
+                    for="{{ form.objectives.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Objectifs</label
+                >
+                <textarea
+                    name="{{ form.objectives.name }}"
+                    id="{{ form.objectives.id_for_label }}"
+                    rows="3"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />{{ form.objectives.value|default:'' }}</textarea>
+            </div>
+            <div class="">
+                <label
+                    for="{{ form.frequency.id_for_label }}"
+                    class="block text-sm font-medium text-gray-700"
+                    >Fréquence</label
+                >
+                <input
+                    required
+                    type="number"
+                    name="{{ form.frequency.name }}"
+                    id="{{ form.frequency.id_for_label }}"
+                    value="{{ form.frequency.value|default:'' }}"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+                />
+            </div>
+        </div>
+        <div class="mt-6 flex space-x-3">
+            <button
+                type="submit"
+                class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors"
+            >
+                Sauvegarder
+            </button>
+            <button
+                type="button"
+                hx-get="{% url 'empty' %}"
+                hx-target="#edit-form"
+                hx-swap="innerHTML"
+                class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-md transition-colors"
+            >
+                Annuler
+            </button>
+        </div>
+    </form>
+</div>

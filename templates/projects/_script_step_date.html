@@ -1,0 +1,55 @@
+<div id="script-step">
+  <div class="my-8 p-4 text-center rounded-lg text-xl font-semibold bg-gray-200 text-black">
+    Choisis la date cible pour ce script
+  </div>
+  <form
+    method="post"
+    hx-post="{% url 'projects:script_create' idea.pk %}?step=2"
+    hx-target="#script-step"
+    hx-swap="innerHTML"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+    class="space-y-4"
+  >
+    {% csrf_token %}
+    <input type="hidden" name="step" value="2">
+    <div class="mb-6">
+      {{ form.date.label_tag }}
+      {{ form.date }}
+      {% if form.date.errors %}
+        <p class="text-red-600 text-sm mt-1">{{ form.date.errors.0 }}</p>
+      {% endif %}
+    </div>
+    <div class="fixed left-0 w-full px-4 py-3 space-y-2 shadow-lg z-50 bottom-15">
+        <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold">
+            Suivant &raquo;
+        </button>
+        <button type="button"
+                hx-get="{% url 'projects:script_create' idea.pk %}?step=1"
+                hx-target="#script-step"
+                hx-swap="innerHTML"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-md text-lg font-semibold">
+            &laquo; Précédent
+        </button>
+    </div>
+    {% comment %} <div class="fixed bottom-20 left-4 right-4 flex flex-col justify-center gap-4 z-10">
+      <button
+        type="submit"
+        class="bg-blue-400 hover:bg-blue-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+      >
+        Suivant &raquo;
+      </button>
+      <button
+        type="button"
+        hx-get="{% url 'projects:script_create' idea.pk %}?step=1"
+        hx-target="#script-step"
+        hx-swap="innerHTML"
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        class="bg-pink-400 hover:bg-pink-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+      >
+        &laquo; Précédent
+      </button>
+    </div> {% endcomment %}
+  </form>
+</div>

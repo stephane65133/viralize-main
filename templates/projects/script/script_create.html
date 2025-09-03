@@ -1,0 +1,15 @@
+{% comment %} {% extends "base.html" %} {% endcomment %}
+{% comment %} {% block title %}Création de script - Viralize{% endblock %} {% endcomment %}
+
+{% block content %}
+<main class="w-full max-w-md bg-white rounded-lg shadow-md p-6 space-y-6 mx-auto mt-6">
+    <section
+        id="script-create-container"
+        hx-target="this"
+        hx-swap="outerHTML"
+        class="space-y-8"
+    >
+        {% include "projects/script/fragments/step1.html" with tone_choices=tone_choices %}
+    </section>
+</main>
+{% endblock %}

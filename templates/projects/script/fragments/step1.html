@@ -1,0 +1,46 @@
+{% load static %}
+
+<form
+  id="step1"
+  method="post"
+  hx-post="{% url 'projects:script_step1' idea.pk %}"
+  hx-target="#script-create-container"
+  hx-swap="outerHTML"
+  class="space-y-4"
+>
+  {% csrf_token %}
+
+    <div class="my-4 p-2 mt-0 text-center rounded-lg text-xl font-semibold bg-gray-200 text-black">
+        Quel ton souhaites-tu utiliser ?
+    </div>
+
+  {% if error %}
+    <p class="text-red-600 font-bold">{{ error }}</p>
+  {% endif %}
+
+  <div>
+    <div class="grid grid-cols-2 gap-4">
+      {% for value, label in tone_choices %}
+        <label class="relative cursor-pointer">
+          <input type="radio" name="tone" value="{{ value }}"
+                 {% if tone == value %}checked{% endif %}
+                 class="sr-only peer">
+          <div class="text-black px-4 h-20 rounded-lg border-2 border-gray-300 flex items-center justify-center text-lg font-medium text-gray-700 transition-all duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white peer-checked:font-semibold hover:border-blue-300 hover:bg-blue-50">
+            {{ label }}
+          </div>
+        </label>
+      {% endfor %}
+    </div>
+  </div>
+</form>
+
+<div class="fixed left-0 w-full px-4 py-3 space-y-2 shadow-lg z-50 bottom-15">
+    <button type="submit" form="step1"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold">
+        Suivant &raquo;
+    </button>
+    <a href="{% url 'projects:idea_detail' idea.pk %}"
+            class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-md text-lg font-semibold block text-center">
+        &laquo; Annuler
+    </a>
+</div>

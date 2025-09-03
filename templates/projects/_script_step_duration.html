@@ -1,0 +1,151 @@
+<div id="script-step">
+  <div class="my-8 p-4 text-center rounded-lg text-xl font-semibold bg-gray-200 text-black">
+    Quelle durée vises-tu ?
+  </div>
+
+  <form
+    method="post"
+    hx-post="{% url 'projects:script_create' idea.pk %}?step=2"
+    hx-target="#script-step"
+    hx-swap="innerHTML"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+    class="space-y-4"
+  >
+    {% csrf_token %}
+    {{ form.step }}
+
+    <div class="mt-16 flex justify-center">
+      <div class="bg-gray-200 rounded-lg p-6 shadow-lg w-full">
+        <div class="flex items-center justify-center">
+
+          <!-- Contrôle Minutes -->
+          <div class="text-center w-full">
+            <div class="text-base font-medium text-black mb-2">Minutes</div>
+            <div class="flex flex-col items-center space-y-2">
+              <button
+                type="button"
+                onclick="incrementMinutes(1)"
+                class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+              >
+                ▲
+              </button>
+
+              <input
+                type="number"
+                id="id_duration_minutes"
+                name="duration_minutes"
+                value="{{ form.duration_minutes.value|default:0 }}"
+                min="0"
+                max="59"
+                class="w-16 h-12 text-center text-2xl text-black font-bold border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+              >
+
+              <button
+                type="button"
+                onclick="incrementMinutes(-1)"
+                class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+              >
+                ▼
+              </button>
+            </div>
+            {% if form.duration_minutes.errors %}
+              <p class="text-red-600 text-sm mt-1">{{ form.duration_minutes.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Séparateur -->
+          <div class="text-3xl font-bold text-black self-center mt-8">:</div>
+
+          <!-- Contrôle Secondes -->
+          <div class="text-center w-full">
+            <div class="text-base font-medium text-black mb-2">Secondes</div>
+            <div class="flex flex-col items-center space-y-2">
+              <button
+                type="button"
+                onclick="incrementSeconds(10)"
+                class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+              >
+                ▲
+              </button>
+
+              <input
+                type="number"
+                id="id_duration_seconds"
+                name="duration_seconds"
+                value="{{ form.duration_seconds.value|default:0 }}"
+                min="0"
+                max="50"
+                step="10"
+                class="w-16 h-12 text-center text-2xl text-black font-bold border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+              >
+
+              <button
+                type="button"
+                onclick="incrementSeconds(-10)"
+                class="w-10 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-lg"
+              >
+                ▼
+              </button>
+            </div>
+            {% if form.duration_seconds.errors %}
+              <p class="text-red-600 text-sm mt-1">{{ form.duration_seconds.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if form.errors %}
+      <div class="text-red-600 text-sm mb-4">
+        {{ form.errors }}
+      </div>
+    {% endif %}
+
+    <div class="fixed left-0 w-full px-4 py-3 space-y-2 shadow-lg z-50 bottom-15">
+        <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold">
+            Suivant &raquo;
+        </button>
+        <button type="button"
+                hx-get="{% url 'projects:script_create' idea.pk %}?step=1"
+                hx-target="#script-step"
+                hx-swap="innerHTML"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-md text-lg font-semibold">
+            &laquo; Précédent
+        </button>
+    </div>
+    
+    {% comment %} <div class="fixed bottom-20 left-4 right-4 flex flex-col justify-center gap-4 z-10">
+      <button
+        type="submit"
+        class="bg-blue-400 hover:bg-blue-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+      >
+        Suivant &raquo;
+      </button>
+      <button
+        type="button"
+        hx-get="{% url 'projects:script_create' idea.pk %}?step=1"
+        hx-target="#script-step"
+        hx-swap="innerHTML"
+        class="bg-pink-400 hover:bg-pink-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+      >
+        &laquo; Précédent
+      </button>
+    </div> {% endcomment %}
+  </form>
+</div>
+<script>
+function incrementMinutes(delta) {
+  var input = document.getElementById('id_duration_minutes');
+  var value = parseInt(input.value) || 0;
+  value = Math.max(0, Math.min(59, value + delta));
+  input.value = value;
+}
+function incrementSeconds(delta) {
+  var input = document.getElementById('id_duration_seconds');
+  var value = parseInt(input.value) || 0;
+  value = Math.max(0, Math.min(50, value + delta));
+  input.value = value;
+}
+</script>

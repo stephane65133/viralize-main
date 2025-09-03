@@ -1,0 +1,58 @@
+<div id="script-step">
+  <div class="my-4 p-2 mt-0 text-center rounded-lg text-xl font-semibold bg-gray-200 text-black">
+    Quel ton souhaites-tu utiliser ?
+  </div>
+
+  <form
+    method="post"
+    hx-post="{% url 'projects:script_create' idea.pk %}?step=1"
+    hx-target="#script-step"
+    hx-swap="innerHTML"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+    class="space-y-4"
+  >
+    {% csrf_token %}
+    <input type="hidden" name="step" value="1">
+
+    <div>
+      <div class="grid grid-cols-2 gap-4 pb-30">
+        {% for value, label in form.tone.field.choices %}
+          <label class="relative cursor-pointer">
+            <input type="radio" name="tone" value="{{ value }}"
+                   {% if form.tone.value == value %}checked{% endif %}
+                   class="sr-only peer">
+                   <div class="text-white px-4 h-20 rounded-lg border-2 border-gray-300 flex items-center justify-center text-lg font-medium text-gray-700 transition-all duration-200 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white peer-checked:font-semibold hover:border-blue-300 hover:bg-blue-50">
+                     {{ label }}
+                   </div>
+          </label>
+        {% endfor %}
+      </div>
+      {% if form.tone.errors %}
+        <p class="text-red-600 text-sm">{{ form.tone.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div class="fixed left-0 w-full px-4 py-3 space-y-2 shadow-lg z-50 bottom-15">
+        <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold">
+            Suivant &raquo;
+        </button>
+        <button href="{% url 'projects:idea_detail' idea.pk %}"
+                class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-md text-lg font-semibold">
+            &laquo; Annuler
+        </button>
+    </div>
+
+    {% comment %} <div class="fixed bottom-20 left-4 right-4 flex flex-col justify-center gap-4 z-10">
+      <button
+        type="submit"
+        class="bg-blue-400 hover:bg-blue-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+      >
+        Suivant &raquo;
+      </button>
+      <a href="{% url 'projects:idea_detail' idea.pk %}" class="bg-pink-400 hover:bg-pink-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg">
+        &laquo; Annuler
+      </a>
+    </div> {% endcomment %}
+  </form>
+</div>

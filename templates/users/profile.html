@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% block title %}
+  Profil - {{ block.super }}
+{% endblock %}
+{% block content %}
+<div class="max-w mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-gray-100 shadow rounded-lg p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">
+                        Informations personnelles
+                    </h3>
+                    <dl class="space-y-4">
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Prénom
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'first_name' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.first_name|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Nom
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'last_name' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.last_name|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                E-mail
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'email' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.email|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                            Pays
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'country' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.get_country_display|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-100 shadow rounded-lg p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">
+                    Onboarding
+                    </h3>
+                    <dl class="space-y-4">
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                            Plateforme
+                            <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'platform' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.get_platform_display|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                            Nom d'utilisateur sur {{ user.get_platform_display }}
+                            <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'socials_username' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.socials_username|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Domaine
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'domain' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.domain|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Audience cible
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'target' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.target|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Style
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'style' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.style|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Ton
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'tone' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.tone|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Objectifs
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'objectives' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.objectives|default:"Non renseigné" }}
+                                </dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-900 flex items-center">
+                                Fréquence de publication
+                                <span class="ml-2 text-gray-900"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a .5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                            </dt>
+                            <div class="field-container">
+                                <dd class="text-sm text-gray-900 hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors"
+                                    hx-get="{% url 'users:edit_field' 'frequency' %}"
+                                    hx-target="closest .field-container"
+                                    hx-swap="innerHTML">
+                                    {{ user.frequency|default:"Non renseigné" }}
+                                    <span class="ml-2 text-gray-900 text-xs"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+                                </dd>
+                            </div>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="edit-form" class="mt-8"></div>
+</div>
+{% endblock %}

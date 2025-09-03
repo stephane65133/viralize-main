@@ -1,0 +1,33 @@
+{% load static %}
+<section id="onboarding-container">
+    <form
+    id="step1"
+    hx-post="{% url 'users:onboarding_step1' %}"
+    hx-target="#onboarding-container"
+    hx-swap="outerHTML"
+    method="POST"
+    class="space-y-6"
+>
+    {% csrf_token %}
+    <div>
+        <p class="text-gray-700 leading-relaxed">
+            Salut, moi c’est Lisa ! </br>
+            Ravie d’être ta nouvelle partenaire ! </br>
+            Pour commencer, j’ai quelques questions à te poser, histoire d’en savoir un peu plus sur toi et tes objectifs.
+        </p>
+    </div>
+</form>
+
+<div class="fixed left-0 w-full px-4 py-3 shadow-lg z-50 bottom-20">
+    <div class="flex flex-col items-end">
+        <img src="{% static 'images/lisa_left_hand.webp' %}" alt="Lisa" class="h-60 self-end" />
+        <button
+            type="submit"
+            form="step1"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold"
+        >
+            Suivant
+        </button>
+    </div>
+</div>
+</section>

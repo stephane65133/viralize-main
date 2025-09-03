@@ -1,0 +1,72 @@
+<div>
+
+  <nav class="flex justify-center my-4 z-10">
+    {% if idea_index > 0 %}
+      <button
+        class="flex-1 bg-pink-500 hover:bg-pink-700 text-white w-full p-1 text-center text-lg font-semibold shadow-lg rounded-lg"
+        hx-get="{% url 'projects:detail' project.pk %}?idea={{ idea_index|add:'-1' }}"
+        hx-target="#idea-container"
+        hx-swap="innerHTML"
+      >
+        &laquo;
+      </button>
+    {% else %}
+      <span></span>
+    {% endif %}
+
+    {% if idea_index < total_ideas_minus_one %}
+      <button
+        class="flex-1 bg-blue-500 hover:bg-blue-700 text-white w-full p-1 text-center text-lg font-semibold shadow-lg rounded-lg"
+        hx-get="{% url 'projects:detail' project.pk %}?idea={{ idea_index|add:'1' }}"
+        hx-target="#idea-container"
+        hx-swap="innerHTML"
+      >
+        &raquo;
+      </button>
+    {% else %}
+      <span></span>
+    {% endif %}
+  </nav>
+
+  <p class="p-4 rounded-lg bg-[#DEDEDE] text-black whitespace-pre-line">{{ idea.text }}</p>
+
+
+  {% if scripts %}
+    <div class="mt-6">
+      <h3 class="text-lg font-semibold mb-2 text-center">Scripts existants</h3>
+      <ul class="space-y-2">
+        {% for script in scripts %}
+          <li class="bg-[#DEDEDE] text-black rounded-lg px-4 py-2 flex justify-between items-center">
+            <span>{{ script.content }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+
+  <div class="fixed bottom-20 left-4 right-4 flex flex-col justify-center gap-4 z-10">
+      <a href="{% url 'projects:script_create' idea.pk %}"
+         class="bg-blue-400 hover:bg-blue-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+      >
+        Générer un script
+      </a>
+
+      <form
+        method="post"
+        hx-post="{% url 'projects:idea_create' project.pk %}"
+        hx-target="#idea-container"
+        hx-swap="innerHTML"
+        class="w-full"
+      >
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="bg-pink-400 hover:bg-pink-700 text-white w-full h-16 flex items-center justify-center text-lg font-semibold shadow-lg rounded-lg"
+        >
+          Générer une nouvelle idée
+        </button>
+      </form>
+  </div>
+
+</div>

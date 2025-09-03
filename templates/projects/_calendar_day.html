@@ -1,0 +1,37 @@
+{% if scripts %}
+    <div class="space-y-6">
+        {% for script in scripts %}
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <h3 class="font-semibold">{{ script.get_tone_display }}</h3>
+                        <div class="text-sm text-gray-500">
+                            {{ script.get_duration_display }} • {{ script.format }}
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        {{ script.created_at|date:"j F Y H:i" }}
+                    </div>
+                </div>
+                
+                <div class="mt-2">
+                    <p class="text-sm text-gray-600 mb-2">
+                        <span class="font-medium">Idée source :</span> 
+                        {{ script.idea.text|truncatechars:100 }}
+                    </p>
+                    <a href="{% url 'projects:idea_detail' script.idea.pk %}" 
+                       class="text-blue-600 hover:text-blue-800 text-sm">
+                        Voir les détails →
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-8 text-gray-500">
+        <p>Aucun script prévu pour cette date.</p>
+        <a href="{% url 'projects:list' %}" class="text-blue-600 hover:text-blue-800 mt-2 inline-block">
+            Créer une nouvelle idée
+        </a>
+    </div>
+{% endif %}

@@ -1,0 +1,23 @@
+# Langchain
+langchain
+langchain-core
+langchain-community
+langchain-openai
+
+# Utilities
+gunicorn
+pillow
+python-dotenv
+psycopg2
+stripe
+
+# Django et extensions
+django
+django-allauth
+django-cleanup
+django-countries
+django-htmx
+django-pwa
+djangorestframework
+django-widget-tweaks
+dj-stripe

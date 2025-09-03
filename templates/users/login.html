@@ -1,0 +1,93 @@
+{% extends 'base.html' %} {% block content %} {% load static %}
+<style>
+    body {
+        background-image: url('{% static "images/galaxy_large.png" %}');
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+</style>
+<div class="flex items-center justify-center py-2 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <div>
+            <h2 class="mt-2 text-center text-white text-3xl font-extrabold text-gray-900">
+                Connexion<br/>à votre compte
+            </h2>
+        </div>
+        <form class="mt-2 space-y-6" method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="mb-4 bg-red-600 text-white rounded px-4 py-2">
+                <ul class="list-disc list-inside">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="rounded-md shadow-sm -space-y-px">
+                <div>
+                    <label
+                        for="{{ form.username.id_for_label }}"
+                        class="sr-only"
+                        >Nom d'utilisateur</label
+                    >
+                    <input
+                        type="text"
+                        name="{{ form.username.name }}"
+                        id="{{ form.username.id_for_label }}"
+                        class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-200 text-white rounded-t-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                        placeholder="Nom d'utilisateur"
+                        required
+                    />
+                </div>
+                <div>
+                    <label
+                        for="{{ form.password.id_for_label }}"
+                        class="sr-only"
+                        >Mot de passe</label
+                    >
+                    <input
+                        type="password"
+                        name="{{ form.password.name }}"
+                        id="{{ form.password.id_for_label }}"
+                        class="relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-200 text-white rounded-b-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+                        placeholder="Mot de passe"
+                        required
+                    />
+                </div>
+            </div>
+
+            <div>
+                <button
+                    type="submit"
+                    class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary bg-blue-500 hover:bg-pink-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
+                >
+                    Se connecter
+                </button>
+            </div>
+        </form>
+
+            <div class="text-center">
+                <p class="text-sm text-white">
+                    Pas encore de compte ?
+                    <a
+                        href="{% url 'users:register' %}"
+                        class="font-medium text-primary hover:text-blue-700"
+                    >
+                        S'inscrire
+                    </a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

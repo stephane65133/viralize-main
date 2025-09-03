@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}
+  Outliers - {{ block.super }}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white shadow rounded-lg p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">
+                Instagram Outliers Finder
+            </h1>
+        </div>
+        <form
+            class="bg-white p-6 rounded-lg shadow-md grid grid-cols-1 md:grid-cols-2 items-center gap-6"
+            hx-post="{% url 'outliers:ig_outliers_api' %}"
+            hx-trigger="submit"
+            hx-target="#content"
+            hx-swap="innerHTML"
+        >
+          {% csrf_token %}
+            <div>
+                <label for="usernames" class="text-lg font-semibold">
+                    Instagram Usernames (séparés par des virgules) :
+                </label>
+                <input
+                    type="text"
+                    id="usernames"
+                    name="ig_usernames"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+            </div>
+            <div>
+                <label for="limit" class="text-lg font-semibold">
+                    Limite de recherche :
+                </label>
+                <input
+                    type="number"
+                    id="limit"
+                    name="ig_limit"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+            </div>
+            <div class="md:col-span-2">
+                <button
+                    type="submit"
+                    class="w-full py-2 px-4 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                    Chercher les Outliers
+                </button>
+            </div>
+        </form>
+        <div id="content" class="mt-8">
+            <!-- Résultat de l'API apparaîtra ici -->
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+<div
+    id="project-{{ project.id }}"
+    class="bg-white overflow-hidden shadow rounded-lg hover:shadow-md transition-shadow duration-200"
+>
+    <div class="px-4 py-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-medium text-gray-900 truncate">
+              <a href="{{ project.url }}" target="_blank">
+                {{ project.url }}
+              </a>
+            </h3>
+            <div class="flex space-x-2">
+                <button
+                    hx-get="{% url 'projects:edit' project.id %}"
+                    hx-target="#project-{{ project.id }}"
+                    hx-swap="outerHTML"
+                    class="text-gray-400 hover:text-blue-600 transition-colors"
+                >
+                    <svg
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        ></path>
+                    </svg>
+                </button>
+                <button
+                    hx-get="{% url 'projects:delete' project.id %}"
+                    hx-target="#delete-modal"
+                    hx-swap="innerHTML"
+                    class="text-gray-400 hover:text-red-600 transition-colors"
+                >
+                    <svg
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        ></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        {% if not project.has_any_idea %}
+            <button
+                hx-get="{% url 'projects:get_ideas' project.id %}"
+                class="text-gray-400 hover:text-red-600 transition-colors"
+            >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb-icon lucide-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        </button>
+        {% elif project.has_any_idea and not project.has_any_script %}
+        <div class="bg-gray-200 my-2 rounded">
+          <h4 class="p-2 font-medium text-lg text-gray-900 truncate">Idées</h4>
+          <div class="grid grid-cols-2">
+            <span class="p-2">{{ project.idea1 }}</span>
+            <button class="ml-auto p-2" hx-get={% url 'projects:get_script' project.id 1 %}>Action</button>
+            <p class="p-2">{{ project.idea2 }}</p>
+            <button class="ml-auto p-2" hx-get={% url 'projects:get_script' project.id 2 %}>Action</button>
+            <p class="p-2">{{ project.idea3 }}</p>
+            <button class="ml-auto p-2" hx-get={% url 'projects:get_script' project.id 3 %}>Action</button>
+          <div>
+        </div>
+        {% elif project.has_any_script %}
+        <div class="bg-gray-200 my-2 rounded">
+          <h4 class="p-2 font-medium text-lg text-gray-900 truncate">Script</h4>
+          {% if project.script1 %}
+            <p class="bg-gray-100 p-2 rounded">{{ project.script1 }}</p>
+          {% endif %}
+          {% if project.script2 %}
+            <p class="bg-gray-100 p-2 rounded">{{ project.script2 }}</p>
+          {% endif %}
+          {% if project.script3 %}
+            <p class="bg-gray-100 p-2 rounded">{{ project.script3 }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+        </div>
+        <div class="flex items-center text-xs text-gray-500 mx-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock-icon lucide-clock"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
+            <span class="p-2">Créé le {{ project.date|date:"d/m/Y à H:i" }}</span>
+        </div>
+</div>

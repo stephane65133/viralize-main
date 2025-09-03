@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="main-content" class="container mx-auto px-4">
+            {% if has_next_idea %}
+            <div class="flex justify-end mb-4">
+                <button hx-get="{% url 'projects:idea_next' %}"
+                        hx-target="#main-content"
+                        hx-push-url="true"
+                        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-2 rounded">
+                    Idée suivante
+                </button>
+            </div>
+            {% endif %}
+    {% comment %} <div class="mb-8">
+        <a href="{% url 'projects:list' %}" class="text-blue-600 hover:text-blue-800">← Retour aux idées</a>
+    </div> {% endcomment %}
+
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden mb-8">
+        <div class="p-6">
+            {% comment %} <div class="flex justify-between items-start mb-4">
+                <h1 class="text-2xl font-bold">{{ idea.title|default:"Sans titre" }}</h1>
+                <span class="text-sm text-gray-500">{{ idea.created_at|date:"j F Y H:i" }}</span>
+            </div> {% endcomment %}
+            
+            <div class="prose text-black max-w-none">
+                {{ idea.text|linebreaks }}
+            </div>
+
+            <div class="flex justify-between items-center">
+                {% comment %} <span class="text-gray-600">
+                    {{ scripts|length }} script{{ scripts|length|pluralize }}
+                </span> {% endcomment %}
+
+            </div>
+        </div>
+    </div>
+    <div class="fixed left-0 w-full px-4 py-3 shadow-lg z-50 bottom-15">
+        <button hx-get="{% url 'projects:script_create' idea.pk %}"
+                hx-target="#main-content"
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold">
+            Nouveau script
+        </button>
+    </div>
+
+    {% if scripts %}
+        <h2 class="text-xl font-bold mb-4">Scripts générés</h2>
+        <div class="space-y-6">
+            {% for script in scripts %}
+                <div class="bg-white shadow rounded-lg overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-semibold">{{ script.get_tone_display }}</h3>
+                                <div class="text-sm text-gray-500">
+                                    {{ script.get_duration_display }} • {{ script.format }}
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-medium text-blue-600">{{ script.date }}</div>
+                                <div class="text-sm text-gray-500">{{ script.created_at|date:"j F Y H:i" }}</div>
+                            </div>
+                        </div>
+                        <div class="prose max-w-none">
+                            {{ script.content|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load static %}
+<div class="space-y-8 text-center py-6 px-6">
+    <h1 class="text-2xl font-bold text-gray-900">Félicitations !</h1>
+    <p class="text-gray-700 text-lg">
+        Ton onboarding est terminé.<br />
+        Tu peux commencer à utiliser l'application pour créer et gérer tes vidéos.
+    </p>
+    <div class="fixed left-0 w-full px-4 py-3 shadow-lg z-50 bottom-20">
+        <div class="flex flex-col items-end">
+            <img src="{% static 'images/lisa_left_thumb_up.webp' %}" alt="Lisa" class="h-40 self-end" />
+            <a href="{% url 'projects:calendar' %}" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg font-semibold"
+            >
+                Terminer
+            </a>
+        </div>
+</div>

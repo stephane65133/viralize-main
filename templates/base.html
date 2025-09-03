@@ -1,0 +1,105 @@
+{% load static %}
+{% comment %} {% load pwa %}
+{% progressive_web_app_meta %} {% endcomment %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %}</title>
+
+  <style>
+    .custom-bg {
+      background-attachment: fixed;
+      background-image: url("{% static 'images/galaxy.webp' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- HTMX -->
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js"></script>
+</head>
+
+<body class="{% if nav_hidden %}custom-bg{% else %}bg-[#070131]{% endif %} text-white min-h-screen flex flex-col">
+{% comment %} <button id="btnInstallPWA" style="display:none; position:fixed; bottom:1rem; right:1rem; z‑index:1000;">
+  Installer l’application
+</button> {% endcomment %}
+
+  <!-- HEADER -->
+  <header class="relative flex items-center p-2">
+    <!--
+    <button class="absolute left-4 text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    -->
+    <a href="/" class="mx-auto">
+      <img src="{% static 'images/viralize.webp' %}" alt="Logo Viralize" class="h-14 object-contain">
+    </a>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="flex-grow overflow-y-auto p-4 pb-16 space-y-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="{% if nav_hidden %}hidden{% endif %} fixed bg-[#070131] bottom-0 left-0 w-full p-3 flex justify-around">
+    <!-- exemples d’icônes, à adapter -->
+    <a href="/" class="flex flex-col items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span class="text-xs">Accueil</span>
+    </a>
+    <a href="/users/profile" class="flex flex-col items-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="text-xs">Profil</span>
+    </a>
+  </nav>
+
+  {% csrf_token %}
+</body>
+{% comment %} <script>
+document.addEventListener('DOMContentLoaded', () => {
+  let deferredPrompt;
+  const btnInstall = document.getElementById('btnInstallPWA');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    // Empêche l’affichage automatique de la boîte d’installation
+    e.preventDefault();
+    deferredPrompt = e;
+
+    // Affiche le bouton
+    btnInstall.style.display = 'block';
+
+    btnInstall.addEventListener('click', async () => {
+      // Masque le bouton pour éviter les clics multiples
+      btnInstall.style.display = 'none';
+
+      // Affiche la boîte de dialogue d’installation
+      deferredPrompt.prompt();
+
+      // Attend le choix de l’utilisateur
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        console.log('PWA installée !');
+      } else {
+        console.log('Installation refusée.');
+      }
+
+      // Réinitialise
+      deferredPrompt = null;
+    });
+  });
+
+  // Optionnel : vous pouvez écouter "appinstalled" pour savoir que c’est fait
+  window.addEventListener('appinstalled', () => {
+    console.log('Application PWA installée');
+  });
+});
+</script> {% endcomment %}
+<script src="https://cdn.counter.dev/script.js" data-id="15af776f-cd83-4b21-95fb-dc15d997305a" data-utcoffset="2"></script>
+</html>
